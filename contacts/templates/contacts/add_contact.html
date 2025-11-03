@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавить контакт</title>
+</head>
+<body>
+    <h1>Добавить новый контакт</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label>Имя:</label>
+            <input type="text" name="first_name" required>
+        </p>
+        <p>
+            <label>Фамилия:</label>
+            <input type="text" name="last_name" required>
+        </p>
+        <p>
+            <label>Телефон:</label>
+            <input type="text" name="phone" required>
+        </p>
+        <p>
+            <label>Email:</label>
+            <input type="email" name="email" required>
+        </p>
+        <p>
+            <label>Адрес:</label>
+            <textarea name="address"></textarea>
+        </p>
+        <button type="submit">Добавить контакт</button>
+    </form>
+    
+    <a href="{% url 'contact_list' %}">Вернуться к списку контактов</a>
+</body>
+</html>

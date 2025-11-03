@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        .contact-list { margin: 20px; }
+        .contact-item { 
+            padding: 10px; 
+            border-bottom: 1px solid #ccc; 
+        }
+        .empty-message { color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="contact-list">
+        <h1>Адресная книга</h1>
+        
+        {% if total_contacts %}
+            <p>Всего контактов: {{ total_contacts }}</p>
+        {% endif %}
+        
+        <!-- Форма поиска -->
+        <form method="get">
+            <input type="text" name="search" value="{{ search_query }}" placeholder="Поиск по имени или фамилии">
+            <button type="submit">Найти</button>
+        </form>
+        
+        <!-- Ссылка для добавления нового контакта -->
+        <a href="{% url 'add_contact' %}">+ Добавить новый контакт</a>
+        
+        <h2>Список контактов</h2>
+        
+        {% if contacts %}
+            <div class="contacts">
+                {% for contact in contacts %}
+                    <div class="contact-item">
+                        <h3>
+                            <a href="{% url 'contact_detail' contact.id %}">
+                                {{ contact.first_name }} {{ contact.last_name }}
+                            </a>
+                        </h3>
+                        <p><strong>Телефон:</strong> {{ contact.phone }}</p>
+                        <p><strong>Email:</strong> {{ contact.email }}</p>
+                        <p><strong>Добавлен:</strong> {{ contact.created_at|date:"d.m.Y H:i" }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-message">
+                {% if search_query %}
+                    Контакты по запросу "{{ search_query }}" не найдены.
+                {% else %}
+                    Контактов пока нет. <a href="{% url 'add_contact' %}">Добавьте первый контакт</a>.
+                {% endif %}
+            </p>
+        {% endif %}
+    </div>
+</body>
+</html>
